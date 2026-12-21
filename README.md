@@ -8,7 +8,7 @@ Every setting here comes from reading runtime crash logs, finding which resource
 
 | Part | Spec |
 |------|------|
-| GPU | AMD Radeon RX 9070 XT, 16 GB (14,341 MB usable budget) |
+| GPU | AMD Radeon RX 9070 XT, 16 GB (15,450 MB process budget at start), Adrenalin 26.12.1 |
 | CPU | AMD Ryzen 5 5600, 6C/12T |
 | RAM | 16 GB + 24 GB fixed page file |
 | OS | Windows 11 Pro |
@@ -31,6 +31,7 @@ The script backs up your current `settings.ini` with a timestamp before replacin
 
 ## Docs
 
+- [Hardware baseline](docs/hardware.md): card capabilities, driver, memory budget behavior, and tuning leads
 - [Crash analysis](docs/crash-analysis.md): six crashes, exit codes, log evidence, and the fix for each
 
 ## Method
