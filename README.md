@@ -32,7 +32,9 @@ The script backs up your current `settings.ini` with a timestamp before replacin
 ## Docs
 
 - [Hardware baseline](docs/hardware.md): card capabilities, driver, memory budget behavior, and tuning leads
+- [Driver setup](docs/driver-setup.md): BIOS (Smart Access Memory) and Adrenalin settings, with the reason for each
 - [Crash analysis](docs/crash-analysis.md): six crashes, exit codes, log evidence, and the fix for each
+- [Session log](docs/sessions.md): play sessions measured with the live watcher (`scripts/watch-session.ps1`)
 
 ## Method
 
