@@ -94,7 +94,7 @@ while ($true) {
     }
 
     if ($mod) {
-        foreach ($line in (Read-NewLines $mod)) { if ($line.Trim()) { Out-Line "QUICKSAVE | $($line.Trim())" } }
+        foreach ($line in (Read-NewLines $mod)) { if ($line.Trim() -and $line -notmatch 'Heartbeat:') { Out-Line "QUICKSAVE | $($line.Trim())" } }
     }
 
     $now = Get-Date

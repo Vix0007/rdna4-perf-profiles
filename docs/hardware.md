@@ -38,7 +38,7 @@ Windows doesn't let one process use all 16,253 MB. The budget it hands to the ga
 | Game start (every session) | 15,450 MB |
 | Crash #5, ~1 h in | 14,341 MB |
 
-That ~1.1 GB loss went to other apps that use VRAM (browser, Discord, overlays). The launcher's `vram_target` is a percentage of the **start** budget (70% → 10,815 MB), so the actual headroom gets smaller as the budget shrinks. This also explains why closing the browser mid-session has helped before.
+The cause of the ~1.1 GB drop was not traced. Other apps using VRAM are the likely reason. The launcher's `vram_target` is a percentage of the **start** budget (70% → 10,815 MB), so the actual headroom gets smaller as the budget shrinks.
 
 ## Leads for tuning
 
@@ -46,5 +46,5 @@ That ~1.1 GB loss went to other apps that use VRAM (browser, Discord, overlays).
    - **2026-12-21: done.** CSM disabled, Above 4G Decoding enabled, Re-Size BAR enabled. Adrenalin now reports SAM as *Enabled*.
    - **Verified in the next session's log:** `GPU upload heaps  yes  used` (previously `no  LACKING`). The layer's copy path also changed: before, copy heaps never reused a freed range. Now, 4 MiB heaps for CPU-written copies reuse their freed ranges, which means less heap churn under memory pressure. Card budget at start was 15,419 MB, about the same as before.
 2. **The launcher already sets many `BOGDY_*` environment variables** (for example `BOGDY_FSR_HUDLESS=1`, `BOGDY_DSTORAGE_STAGING_MB=256`, `BOGDY_CORE_THREADS=main`). A custom launch script has to start from these values, not from blank.
-3. **The main game thread is pinned to its own core** (`BOGDY_CORE_THREADS=main`, core 10). With 6 cores and 12 threads, it's worth testing alternatives.
+3. **The main game thread is pinned to its own core** (`BOGDY_CORE_THREADS=main`, core 10). The CPU is the performance limit on this system (see [bottleneck.md](bottleneck.md)), so this is worth testing.
 4. **The 8 GB step-down ladder is off** (it only turns on for budgets of 8.5 GiB or less). That's correct for this card.
